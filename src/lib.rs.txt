@@ -1,0 +1,39 @@
+enum Direction { North, South, East, West }
+enum Turn { Left, Straight, Right }
+
+struct Vehicle {
+    id: usize,
+    position: Point2D,
+    velocity: f32,
+    direction: Direction,
+    turn: Turn,
+    color: Color,
+    length: f32,
+}
+
+struct Lane {
+    direction: Direction,
+    vehicles: Vec<Vehicle>,
+    max_capacity: usize,
+    length: f32,
+}
+
+enum LightState { Red, Green }
+
+struct TrafficLight {
+    lane: Lane,
+    state: LightState,
+    timer: f32,
+    green_duration: f32,
+    red_duration: f32,
+}
+
+struct Intersection {
+    roads: Vec<Road>,
+    traffic_lights: Vec<TrafficLight>,
+}
+
+struct Road {
+    lanes: Vec<Lane>,
+}
+
